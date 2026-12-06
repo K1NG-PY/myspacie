@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Files | Jascha</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: 'Poppins', sans-serif;
+        background-color: rgb(197, 197, 207);
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* ===== NAVBAR ===== */
+      .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 8%;
+        background: linear-gradient(115deg, #1a0505 0%, #7a1f17 35%, #c0392b 55%, #6e1b14 80%, #2a0808 100%);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .brand img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .brand span {
+        color: #fff;
+        font-size: 26px;
+        font-weight: 700;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 22px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .nav-links a {
+        color: #e8d5d0;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: #fff;
+      }
+
+      /* ===== PAGE ===== */
+      main {
+        flex: 1;
+        width: 100%;
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 28px 16px 40px;
+      }
+
+      .page-title {
+        margin: 0 0 4px;
+        font-size: 28px;
+        color: #1a0505;
+      }
+
+      .page-sub {
+        margin: 0 0 20px;
+        font-size: 14px;
+        color: #444;
+      }
+
+      .panel {
+        background: #fff;
+        border-radius: 12px;
+        border-top: 6px solid #7a1f17;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+        padding: 20px;
+        margin-bottom: 22px;
+      }
+
+      /* Upload area */
+      .dropzone {
+        display: block;
+        padding: 26px 16px;
+        text-align: center;
+        border: 2px dashed #7a1f17;
+        border-radius: 10px;
+        background: #faf5f4;
+        cursor: pointer;
+        transition: background 0.2s;
+        font-size: 15px;
+      }
+
+      .dropzone:hover,
+      .dropzone.dragover {
+        background: #f1dcd8;
+      }
+
+      .dropzone span {
+        display: block;
+        margin-top: 4px;
+        font-size: 13px;
+        color: #777;
+      }
+
+      /* Toolbar */
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+      }
+
+      .search {
+        flex: 1;
+        min-width: 180px;
+        padding: 10px 12px;
+        font-family: inherit;
+        font-size: 14px;
+        border: 1px solid #bbb;
+        border-radius: 8px;
+        outline: none;
+      }
+
+      .search:focus {
+        border-color: #c0392b;
+        box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.2);
+      }
+
+      .filters {
+        display: flex;
+        gap: 6px;
+      }
+
+      .filter-btn {
+        padding: 8px 14px;
+        font-family: inherit;
+        font-size: 13px;
+        color: #7a1f17;
+        background: #fff;
+        border: 1px solid #7a1f17;
+        border-radius: 20px;
+        cursor: pointer;
+      }
+
+      .filter-btn.active {
+        color: #fff;
+        background: #7a1f17;
+      }
+
+      .stats {
+        margin: 0 0 14px;
+        font-size: 14px;
+        color: #555;
+      }
+
+      /* File grid */
+      .file-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 16px;
+      }
+
+      .file-card {
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        background: #fafafa;
+        text-align: center;
+      }
+
+      .thumb {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 120px;
+        border-radius: 8px;
+        object-fit: cover;
+        background: #e6e6ee;
+        font-weight: 700;
+        font-size: 22px;
+        color: #7a1f17;
+        cursor: pointer;
+      }
+
+      .file-name {
+        margin: 8px 0 2px;
+        font-size: 13px;
+        font-weight: 700;
+        word-break: break-all;
+      }
+
+      .file-meta {
+        margin: 0 0 8px;
+        font-size: 12px;
+        color: #777;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        justify-content: center;
+      }
+
+      .btn {
+        padding: 5px 10px;
+        font-family: inherit;
+        font-size: 12px;
+        color: #fff;
+        background: #7a1f17;
+        border: none;
+        border-radius: 6px;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      .btn.gray {
+        background: #888;
+      }
+
+      .btn:hover {
+        opacity: 0.85;
+      }
+
+      .empty {
+        padding: 30px 10px;
+        text-align: center;
+        color: #777;
+        font-size: 15px;
+      }
+
+      /* Picture viewer */
+      .viewer {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        background: rgba(0, 0, 0, 0.85);
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 12px;
+        padding: 20px;
+      }
+
+      .viewer.open {
+        display: flex;
+      }
+
+      .viewer img {
+        max-width: 92vw;
+        max-height: 78vh;
+        border-radius: 8px;
+      }
+
+      .viewer p {
+        margin: 0;
+        color: #fff;
+        font-size: 14px;
+      }
+
+      .viewer button {
+        padding: 8px 20px;
+        font-family: inherit;
+        font-size: 14px;
+        color: #fff;
+        background: #c0392b;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      @media (max-width: 600px) {
+        .brand span { font-size: 20px; }
+        .nav-links { gap: 12px; }
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <nav class="navbar">
+      <div class="brand">
+        <img src="download.jfif" alt="Logo">
+        <span>Jascha's Page</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="files.html" class="active">My Files</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <h1 class="page-title">My Files</h1>
+      <p class="page-sub">All your uploaded pictures and documents are kept here.</p>
+
+      <!-- Upload -->
+      <section class="panel">
+        <label class="dropzone" id="dropzone" for="fileInput">
+          <strong>Click to choose files</strong> or drag and drop them here
+          <span>Pictures, PDFs, Word files, anything</span>
+        </label>
+        <input type="file" id="fileInput" multiple hidden>
+      </section>
+
+      <!-- Library -->
+      <section class="panel">
+        <div class="toolbar">
+          <input type="search" class="search" id="search" placeholder="Search your files...">
+          <div class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="image">Pictures</button>
+            <button class="filter-btn" data-filter="doc">Documents</button>
+          </div>
+        </div>
+
+        <p class="stats" id="stats"></p>
+        <div class="file-grid" id="fileList"></div>
+      </section>
+    </main>
+
+    <!-- Picture viewer -->
+    <div class="viewer" id="viewer">
+      <img id="viewerImg" alt="">
+      <p id="viewerName"></p>
+      <button id="viewerClose">Close</button>
+    </div>
+
+    <script>
+      const DB_NAME = "jaschaFileBox";
+      const STORE = "files";
+
+      const dropzone = document.getElementById("dropzone");
+      const fileInput = document.getElementById("fileInput");
+      const fileList = document.getElementById("fileList");
+      const stats = document.getElementById("stats");
+      const search = document.getElementById("search");
+      const viewer = document.getElementById("viewer");
+      const viewerImg = document.getElementById("viewerImg");
+      const viewerName = document.getElementById("viewerName");
+
+      let db;
+      let allFiles = [];
+      let thumbUrls = [];
+      let currentFilter = "all";
+
+      // ---- Database helpers ----
+      function openDB() {
+        return new Promise(function (resolve, reject) {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = function () {
+            req.result.createObjectStore(STORE, { keyPath: "id", autoIncrement: true });
+          };
+          req.onsuccess = function () { resolve(req.result); };
+          req.onerror = function () { reject(req.error); };
+        });
+      }
+
+      function getAll() {
+        return new Promise(function (resolve, reject) {
+          const req = db.transaction(STORE).objectStore(STORE).getAll();
+          req.onsuccess = function () { resolve(req.result); };
+          req.onerror = function () { reject(req.error); };
+        });
+      }
+
+      function addFile(file) {
+        return new Promise(function (resolve, reject) {
+          const record = {
+            name: file.name,
+            type: file.type,
+            size: file.size,
+            added: Date.now(),
+            blob: file
+          };
+          const req = db.transaction(STORE, "readwrite").objectStore(STORE).add(record);
+          req.onsuccess = function () { resolve(); };
+          req.onerror = function () { reject(req.error); };
+        });
+      }
+
+      function removeFile(id) {
+        return new Promise(function (resolve, reject) {
+          const req = db.transaction(STORE, "readwrite").objectStore(STORE).delete(id);
+          req.onsuccess = function () { resolve(); };
+          req.onerror = function () { reject(req.error); };
+        });
+      }
+
+      // ---- Helpers ----
+      function formatSize(bytes) {
+        if (bytes < 1024) return bytes + " B";
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+        return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+      }
+
+      function isImage(f) {
+        return f.type && f.type.startsWith("image/");
+      }
+
+      function extension(name) {
+        return name.includes(".") ? name.split(".").pop().slice(0, 4).toUpperCase() : "FILE";
+      }
+
+      function openFile(f) {
+        const url = URL.createObjectURL(f.blob);
+
+        if (isImage(f)) {
+          viewerImg.src = url;
+          viewerName.textContent = f.name;
+          viewer.classList.add("open");
+          return;
+        }
+
+        // PDFs and text open in a new tab. Other types are downloaded.
+        if (f.type === "application/pdf" || f.type.startsWith("text/")) {
+          window.open(url, "_blank");
+        } else {
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = f.name;
+          a.click();
+        }
+      }
+
+      // ---- Display ----
+      function render() {
+        thumbUrls.forEach(function (u) { URL.revokeObjectURL(u); });
+        thumbUrls = [];
+        fileList.innerHTML = "";
+
+        const term = search.value.trim().toLowerCase();
+
+        const shown = allFiles.filter(function (f) {
+          const matchesSearch = f.name.toLowerCase().includes(term);
+          const matchesFilter =
+            currentFilter === "all" ||
+            (currentFilter === "image" && isImage(f)) ||
+            (currentFilter === "doc" && !isImage(f));
+          return matchesSearch && matchesFilter;
+        });
+
+        const totalSize = allFiles.reduce(function (sum, f) { return sum + f.size; }, 0);
+        stats.textContent = allFiles.length
+          ? allFiles.length + " file(s) stored, " + formatSize(totalSize) + " total. Showing " + shown.length + "."
+          : "";
+
+        if (shown.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "empty";
+          empty.textContent = allFiles.length
+            ? "No files match your search."
+            : "No files yet. Upload your first file above!";
+          fileList.appendChild(empty);
+          return;
+        }
+
+        shown.forEach(function (f) {
+          const card = document.createElement("article");
+          card.className = "file-card";
+
+          let thumb;
+          if (isImage(f)) {
+            const url = URL.createObjectURL(f.blob);
+            thumbUrls.push(url);
+            thumb = document.createElement("img");
+            thumb.src = url;
+            thumb.alt = f.name;
+          } else {
+            thumb = document.createElement("div");
+            thumb.textContent = extension(f.name);
+          }
+          thumb.className = "thumb";
+          thumb.addEventListener("click", function () { openFile(f); });
+
+          const name = document.createElement("p");
+          name.className = "file-name";
+          name.textContent = f.name;
+
+          const meta = document.createElement("p");
+          meta.className = "file-meta";
+          const date = f.added ? " - " + new Date(f.added).toLocaleDateString() : "";
+          meta.textContent = formatSize(f.size) + date;
+
+          const actions = document.createElement("div");
+          actions.className = "actions";
+
+          const view = document.createElement("button");
+          view.className = "btn";
+          view.textContent = "View";
+          view.addEventListener("click", function () { openFile(f); });
+
+          const saveUrl = URL.createObjectURL(f.blob);
+          thumbUrls.push(saveUrl);
+          const save = document.createElement("a");
+          save.className = "btn";
+          save.textContent = "Download";
+          save.href = saveUrl;
+          save.download = f.name;
+
+          const del = document.createElement("button");
+          del.className = "btn gray";
+          del.textContent = "Delete";
+          del.addEventListener("click", async function () {
+            if (confirm('Delete "' + f.name + '"?')) {
+              await removeFile(f.id);
+              await load();
+            }
+          });
+
+          actions.append(view, save, del);
+          card.append(thumb, name, meta, actions);
+          fileList.appendChild(card);
+        });
+      }
+
+      async function load() {
+        allFiles = await getAll();
+        allFiles.sort(function (a, b) { return (b.added || 0) - (a.added || 0); });
+        render();
+      }
+
+      async function handleFiles(list) {
+        for (const file of list) {
+          await addFile(file);
+        }
+        await load();
+      }
+
+      // ---- Events ----
+      fileInput.addEventListener("change", function () {
+        handleFiles(fileInput.files);
+        fileInput.value = "";
+      });
+
+      dropzone.addEventListener("dragover", function (e) {
+        e.preventDefault();
+        dropzone.classList.add("dragover");
+      });
+
+      dropzone.addEventListener("dragleave", function () {
+        dropzone.classList.remove("dragover");
+      });
+
+      dropzone.addEventListener("drop", function (e) {
+        e.preventDefault();
+        dropzone.classList.remove("dragover");
+        handleFiles(e.dataTransfer.files);
+      });
+      // ---- Start ----
+      openDB().then(function (database) {
+        db = database;
+        load();
+      }).catch(function () {
+        stats.textContent = "Sorry, your browser can't store files here.";
+      });
+    </script>
+
+  </body>
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign Up | Jascha</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: 'Poppins', sans-serif;
+        background-color: rgb(197, 197, 207);
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* ===== NAVBAR ===== */
+      .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 8%;
+        background: linear-gradient(115deg, #1a0505 0%, #7a1f17 35%, #c0392b 55%, #6e1b14 80%, #2a0808 100%);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .brand img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .brand span {
+        color: #fff;
+        font-size: 26px;
+        font-weight: 700;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 22px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .nav-links a {
+        color: #e8d5d0;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+
+      .nav-links a:hover {
+        color: #fff;
+      }
+
+      /* ===== SIGN UP CARD ===== */
+      main {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 16px;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 400px;
+        background: #fff;
+        border-radius: 14px;
+        padding: 32px 28px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+        border-top: 6px solid #7a1f17;
+      }
+
+      .card img {
+        display: block;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin: 0 auto 12px;
+      }
+
+      .card h1 {
+        margin: 0 0 4px;
+        text-align: center;
+        font-size: 24px;
+        color: #1a0505;
+      }
+
+      .subtitle {
+        margin: 0 0 18px;
+        text-align: center;
+        font-size: 14px;
+        color: #666;
+      }
+
+      label {
+        display: block;
+        margin: 14px 0 6px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #333;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="password"] {
+        width: 100%;
+        padding: 11px 12px;
+        font-family: inherit;
+        font-size: 15px;
+        border: 1px solid #bbb;
+        border-radius: 8px;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+
+      input:focus {
+        border-color: #c0392b;
+        box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.2);
+      }
+
+      .show-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 12px;
+        font-size: 13px;
+        color: #444;
+      }
+
+      .show-row label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0;
+        font-weight: 400;
+        font-size: 13px;
+      }
+
+      .signup-btn {
+        width: 100%;
+        margin-top: 22px;
+        padding: 12px;
+        font-family: inherit;
+        font-size: 16px;
+        font-weight: 700;
+        color: #fff;
+        background: linear-gradient(115deg, #7a1f17, #c0392b);
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: opacity 0.2s, transform 0.1s;
+      }
+
+      .signup-btn:hover {
+        opacity: 0.9;
+      }
+
+      .signup-btn:active {
+        transform: scale(0.98);
+      }
+
+      .message {
+        min-height: 20px;
+        margin-top: 14px;
+        text-align: center;
+        font-size: 14px;
+      }
+
+      .message.error { color: #c0392b; }
+      .message.success { color: #1e8449; }
+
+      .switch {
+        margin: 18px 0 0;
+        text-align: center;
+        font-size: 14px;
+        color: #555;
+      }
+
+      .switch a {
+        color: #7a1f17;
+        font-weight: 500;
+        text-decoration: none;
+      }
+
+      .switch a:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 600px) {
+        .brand span { font-size: 20px; }
+        .nav-links { gap: 14px; }
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <nav class="navbar">
+      <div class="brand">
+        <img src="download.jfif" alt="Logo">
+        <span>Jascha's Page</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#learned">About</a></li>
+        <li><a href="index.html#follow">Follow Me</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <div class="card">
+        <img src="download.jfif" alt="Logo">
+        <h1>Create Account</h1>
+        <p class="subtitle">Fill in the details to sign up</p>
+
+        <form id="signupForm">
+          <label for="fullname">Full Name</label>
+          <input type="text" id="fullname" placeholder="Enter your full name" autocomplete="name">
+
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="Enter your email" autocomplete="email">
+
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="Choose a username" autocomplete="username">
+
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="At least 6 characters" autocomplete="new-password">
+
+          <label for="confirm">Confirm Password</label>
+          <input type="password" id="confirm" placeholder="Re-enter your password" autocomplete="new-password">
+
+          <div class="show-row">
+            <label>
+              <input type="checkbox" id="showPassword"> Show passwords
+            </label>
+          </div>
+
+          <button type="submit" class="signup-btn">Sign Up</button>
+          <div class="message" id="message"></div>
+        </form>
+
+        <p class="switch">Already have an account? <a href="login.html">Log in</a></p>
+      </div>
+    </main>
+
+    <script>
+      const form = document.getElementById("signupForm");
+      const fullname = document.getElementById("fullname");
+      const email = document.getElementById("email");
+      const username = document.getElementById("username");
+      const password = document.getElementById("password");
+      const confirmPw = document.getElementById("confirm");
+      const showPassword = document.getElementById("showPassword");
+      const message = document.getElementById("message");
+
+      function showError(text) {
+        message.textContent = text;
+        message.className = "message error";
+      }
+
+      // Show / hide both password fields
+      showPassword.addEventListener("change", function () {
+        const type = showPassword.checked ? "text" : "password";
+        password.type = type;
+        confirmPw.type = type;
+      });
+
+      // Basic form check (front-end only)
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        if (fullname.value.trim() === "" || email.value.trim() === "" ||
+            username.value.trim() === "" || password.value === "" || confirmPw.value === "") {
+          showError("Please fill in all fields.");
+          return;
+        }
+
+        if (!email.value.includes("@") || !email.value.includes(".")) {
+          showError("Please enter a valid email address.");
+          return;
+        }
+
+        if (password.value.length < 6) {
+          showError("Password must be at least 6 characters.");
+          return;
+        }
+
+        if (password.value !== confirmPw.value) {
+          showError("Passwords do not match.");
+          return;
+        }
+
+        message.textContent = "Account created! Redirecting to login...";
+        message.className = "message success";
+
+        setTimeout(function () {
+          window.location.href = "login.html";
+        }, 1500);
+      });
+    </script>
+
+  </body>
+</html>
